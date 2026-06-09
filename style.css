@@ -1,0 +1,265 @@
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0f0f0f;
+  color: rgb(195, 46, 237);
+}
+
+/* ── estrelas ── */
+#stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh); opacity: 1; }
+  to   { transform: translateY(110vh); opacity: 0; }
+}
+
+/* ── nav ── */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #000000b0;
+  backdrop-filter: blur(6px);
+  padding: 14px 20px;
+  z-index: 100;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  list-style: none;
+}
+
+nav a {
+  color: #9017b2;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: #b388ff;
+}
+
+/* ── header ── */
+header {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 20px 40px;
+  background: linear-gradient(160deg, #0f0d12 60%, #351642);
+}
+
+.foto {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #b388ff;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  font-size: 2.4rem;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.subtitulo {
+  color: #9a0a90;
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+
+/* ── main ── */
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+/* ── seções ── */
+section {
+  margin-bottom: 60px;
+}
+
+.titulo {
+  color: #b388ff;
+  font-size: 1.6rem;
+  margin: 50px 0 16px;
+}
+
+/* ── cards ── */
+.card {
+  background: #1c1c1c;
+  border: 1px solid #2a2a2a;
+  padding: 20px 24px;
+  border-radius: 14px;
+  line-height: 1.7;
+  color: #cccccc;
+}
+
+.card-intro {
+  margin-bottom: 14px;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+/* ── tags de tecnologia ── */
+.lista-tech {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag {
+  background: #2a1f4a;
+  color: #b388ff;
+  border: 1px solid #4a2d88;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ── hobbies ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.hobby {
+  background: #1c1c1c;
+  border: 1px solid #2a2a2a;
+  padding: 20px 10px;
+  text-align: center;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #ccc;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: default;
+}
+
+.hobby:hover {
+  border-color: #b388ff55;
+  transform: translateY(-3px);
+}
+
+.hobby-icon {
+  font-size: 1.8rem;
+}
+
+.hobby button {
+  margin-top: 4px;
+  padding: 7px 18px;
+  background: transparent;
+  color: #b388ff;
+  border: 1.5px solid #b388ff;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.hobby button:hover {
+  background: #b388ff;
+  color: #1a0a2e;
+}
+
+/* ── botão ── */
+.btn {
+  background: #b388ff;
+  color: #1a0a2e;
+  padding: 10px 24px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.85;
+  transform: translateY(2px);
+}
+
+/* ── footer ── */
+footer {
+  text-align: center;
+  padding: 24px;
+  background: #111;
+  color: #555;
+  font-size: 0.85rem;
+  border-top: 1px solid #1e1e1e;
+}
+
+/* ── botão voltar ao topo ── */
+#btn-topo {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 42px;
+  height: 42px;
+  background: #b388ff;
+  color: #1a0a2e;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 200;
+}
+
+#btn-topo:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.btn-musica {
+  display: inline-block;
+  padding: 10px 16px;
+  background-color: #6a0dad;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.btn-musica:hover {
+  background-color: #8a2be2;
+}
